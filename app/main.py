@@ -1,7 +1,11 @@
 from fastapi import FastAPI
 from app.routers import auth, users, posts, comments, likes, notifications
 
-app = FastAPI(title="Blogging App API", docs_url="/docs")
+app = FastAPI(
+	title="Blogging App API",
+	docs_url="/docs",           # Swagger UI
+	redoc_url="/redoc"          # Redoc UI
+)
 
 app.include_router(auth.router, prefix="/auth", tags=["Auth"])
 app.include_router(users.router, prefix="/users", tags=["Users"])
